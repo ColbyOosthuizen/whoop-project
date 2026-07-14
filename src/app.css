@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+	--bg: #06030c;
+	--rose: #ff2e63;
+	--cyan: #00e5ff;
+	--text: #e0d8e6;
+	--text-dim: #8a8099;
+	--card-bg: rgba(255, 255, 255, 0.03);
+	--border: rgba(255, 46, 99, 0.15);
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	padding: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: 'Space Grotesk', sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+	font-family: 'Orbitron', sans-serif;
+	font-weight: 700;
+}
+
+/* Glow orbs background */
+body::before,
+body::after {
+	content: '';
+	position: fixed;
+	border-radius: 50%;
+	filter: blur(120px);
+	opacity: 0.15;
+	pointer-events: none;
+	z-index: -1;
+}
+body::before {
+	width: 600px;
+	height: 600px;
+	background: var(--rose);
+	top: -200px;
+	left: -200px;
+	animation: drift 20s ease-in-out infinite;
+}
+body::after {
+	width: 500px;
+	height: 500px;
+	background: var(--cyan);
+	bottom: -150px;
+	right: -150px;
+	animation: drift 25s ease-in-out infinite reverse;
+}
+
+@keyframes drift {
+	0%, 100% { transform: translate(0, 0); }
+	33% { transform: translate(30px, -30px); }
+	66% { transform: translate(-20px, 20px); }
+}
+
+/* Neon card */
+.neon-card {
+	background: var(--card-bg);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 24px;
+	backdrop-filter: blur(8px);
+	transition: border-color 0.3s, box-shadow 0.3s;
+}
+.neon-card:hover {
+	border-color: rgba(255, 46, 99, 0.4);
+	box-shadow: 0 0 20px rgba(255, 46, 99, 0.08);
+}
+
+/* Buttons */
+.btn-primary {
+	background: linear-gradient(135deg, var(--rose), #ff6b8a);
+	color: #fff;
+	border: none;
+	padding: 10px 20px;
+	border-radius: 8px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 20px rgba(255, 46, 99, 0.3);
+}
+.btn-primary:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none;
+}
+
+.btn-secondary {
+	background: rgba(255, 255, 255, 0.06);
+	color: var(--text);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 10px 20px;
+	border-radius: 8px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+.btn-secondary:hover {
+	background: rgba(255, 255, 255, 0.1);
+	border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Inputs */
+input, select, textarea {
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	color: var(--text);
+	padding: 10px 14px;
+	border-radius: 8px;
+	font-family: 'Space Grotesk', sans-serif;
+	font-size: 14px;
+	outline: none;
+	transition: border-color 0.2s;
+	width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+	border-color: var(--rose);
+	box-shadow: 0 0 0 3px rgba(255, 46, 99, 0.12);
+}
+input::placeholder, textarea::placeholder {
+	color: var(--text-dim);
+}
+
+/* Animations */
+.fade-in {
+	animation: fadeIn 0.4s ease-out;
+}
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body::before, body::after { animation: none; }
+	.fade-in { animation: none; }
+}

@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1782972130462,
+      "tag": "0000_lovely_bedlam",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1783007989439,
+      "tag": "0001_special_manta",
+      "breakpoints": true
+    }
+  ]
+}
