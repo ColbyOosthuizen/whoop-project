@@ -22,7 +22,7 @@
 		e.preventDefault();
 		loading = true;
 		error = '';
-		const resp = await fetch('/setup', {
+		const resp = await fetch('/api/setup', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({

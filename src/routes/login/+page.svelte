@@ -6,7 +6,7 @@
 	async function login(e: SubmitEvent) {
 		e.preventDefault();
 		error = '';
-		const resp = await fetch('/login', {
+		const resp = await fetch('/api/login', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ email, password })
